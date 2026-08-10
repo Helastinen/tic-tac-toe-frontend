@@ -1,9 +1,12 @@
+import { HARD_DIFFICULTY_LEVEL_THRESHOLD } from "../../constants/config.js";
 import { calculateWinningResult } from "../../logic/gameLogic.js";
 import { GameBoard, PlayerMark, TerminalStateDetectorProps } from "../../types/types.js";
 import { getAvailableIndices } from "../../utils/utils.js";
+import { mediumStrategy } from "./mediumStrategy.js";
 
 /**
- * Chooses the optimal move for the AI (O) using the minimax algorithm.
+ * Plays at hard difficulty by choosing the optimal minimax move most of the time.
+ * Occasionally falls back to a medium‑difficulty move
  *
  * If the board has no empty squares, the game is over → return null.
  * Otherwise, delegate to bestMoveSelector to compute the strongest move.
@@ -12,8 +15,16 @@ export const hardStrategy = (board: GameBoard) => {
   const availableIndices = getAvailableIndices(board);
   if (availableIndices.length === 0) return null;
 
-  const bestMove = bestMoveSelector(board, availableIndices);
-  return bestMove;
+  // Math.random() returns a float between 0 and 1 → compare it against the threshold
+  const shouldPlayHard = Math.random() > HARD_DIFFICULTY_LEVEL_THRESHOLD;
+
+  if (shouldPlayHard) {
+    const bestMove = bestMoveSelector(board, availableIndices);
+    return bestMove;
+  } else {
+    console.log("medium move selected");
+    return mediumStrategy(board);
+  }
 };
 
 /**

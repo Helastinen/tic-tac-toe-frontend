@@ -9,3 +9,4 @@ export const BOARDSIZE = 9;
 export const COMPUTERMARK: PlayerMark = PlayerMark.O;
 export const COMPUTER_THINKING_TIME_MAX_SEC = 2;
 export const COMPUTER_THINKING_TIME_MIN_SEC = 0.5;
+export const HARD_DIFFICULTY_LEVEL_THRESHOLD = 0.3;
