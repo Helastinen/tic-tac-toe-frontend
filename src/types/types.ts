@@ -19,7 +19,7 @@ export enum GridBoardType {
 export enum Difficulty {
   easy = "Easy",
   medium = "Medium",
-  hard = "Hardcore"
+  hard = "Hard"
 }
 
 export type Nullable<T> = T | null;
@@ -55,7 +55,14 @@ export interface AllGameStats {
 }
 
 export interface SoloGameStats {
-  totalSoloGames: number;
+  easy: DifficultyStats;
+  medium: DifficultyStats;
+  hard: DifficultyStats;
+  summary: DifficultyStats;
+}
+
+export interface DifficultyStats {
+  totalGames: number;
   humanWins: number;
   computerWins: number;
   ties: number;
@@ -82,10 +89,11 @@ export interface GameHistoryStats {
   playerOne: string | undefined;
   playerTwo: string | undefined;
   status: GameStatus;
+  isSinglePlayerGame: boolean;
+  difficulty?: Difficulty;
   winnerName?: string;
   winningMark?: Cell
   gameLengthInMoves?: number;
-  isSinglePlayerGame: boolean;
   computerWon?: boolean;
 };
 

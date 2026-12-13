@@ -12,12 +12,38 @@ export const defaultGameStats: GameStats = {
       averageGameLength: 0
     },
     soloGames: {
-      totalSoloGames: 0,
-      humanWins: 0,
-      computerWins: 0,
-      ties: 0,
-      aborted: 0,
-      averageGameLength: 0
+      easy: {
+        totalGames: 0,
+        humanWins: 0,
+        computerWins: 0,
+        ties: 0,
+        aborted: 0,
+        averageGameLength: 0
+      },
+      medium: {
+        totalGames: 0,
+        humanWins: 0,
+        computerWins: 0,
+        ties: 0,
+        aborted: 0,
+        averageGameLength: 0
+      },
+      hard: {
+        totalGames: 0,
+        humanWins: 0,
+        computerWins: 0,
+        ties: 0,
+        aborted: 0,
+        averageGameLength: 0
+      },
+      summary: {
+        totalGames: 0,
+        humanWins: 0,
+        computerWins: 0,
+        ties: 0,
+        aborted: 0,
+        averageGameLength: 0
+      }
     },
     twoPlayerGames: {
       totalTwoPlayerGames: 0,
@@ -48,14 +74,15 @@ export const buildStats = (totalStats: TotalStats) => {
     averageGameLength: avgAllGamesLength
   } = allGames;
 
+  // todo: expose also stats per difficulty level, not just summary
   const {
-    totalSoloGames,
+    totalGames: totalSoloGames,
     humanWins,
     computerWins,
     ties: soloTies,
     aborted: soloAborted,
     averageGameLength: avgSoloGamesLength
-  } = soloGames;
+  } = soloGames.summary;
 
   const {
     totalTwoPlayerGames,
@@ -100,7 +127,7 @@ export const buildStats = (totalStats: TotalStats) => {
 };
 
 export const getStatPercentage = (stat: number, total: number) => {
-  if (total === 0) return 0;
+  if (!total || total === 0) return 0;
   return roundToDecimals(stat / total * 100, 0);
 };
 

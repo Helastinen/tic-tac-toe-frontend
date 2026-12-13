@@ -63,7 +63,7 @@ const useGameEngine = () => {
     //console.log("<useGameEngine> -> handleComputerMove() triggered with board: ", board);
     const index = getComputerMove(board, difficulty);
     if (index === null) {
-      console.log("No moves left — game is over.");
+      // console.log("No moves left — game is over.");
       return;
     }
 
@@ -132,6 +132,7 @@ const useGameEngine = () => {
       getWinnerName,
       players,
       isSinglePlayerGame,
+      difficulty
     );
 
     await saveGameResult(gameResult);

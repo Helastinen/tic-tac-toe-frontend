@@ -1,5 +1,6 @@
 import {
   Cell,
+  Difficulty,
   GameBoard,
   GameStatus,
   Players,
@@ -70,8 +71,13 @@ export const calculateGameResults = (
   aborted = false,
   getWinnerName: (winValue?: Cell) => string | undefined,
   players: Players,
-  isSinglePlayerGame: boolean
+  isSinglePlayerGame: boolean,
+  difficulty?: Difficulty
 ) => {
+  if (isSinglePlayerGame && !difficulty) {
+    throw new Error("Single-player games must include a difficulty level.");
+  }
+
   const playedMoves = board?.filter(square => square !== null).length ?? 0;
   const status = getGameStatus(aborted, winValue);
   const gameLengthInMoves = getGameLengthInMoves(aborted, playedMoves);
@@ -89,7 +95,8 @@ export const calculateGameResults = (
     gameLengthInMoves,
     status,
     isSinglePlayerGame,
-    computerWon
+    computerWon,
+    difficulty: isSinglePlayerGame ? difficulty : undefined
   };
 
   return gameResult;
