@@ -13,7 +13,7 @@ export const defaultGameStats: GameStats = {
     },
     soloGames: {
       easy: {
-        totalGames: 0,
+        totalSoloGames: 0,
         humanWins: 0,
         computerWins: 0,
         ties: 0,
@@ -21,7 +21,7 @@ export const defaultGameStats: GameStats = {
         averageGameLength: 0
       },
       medium: {
-        totalGames: 0,
+        totalSoloGames: 0,
         humanWins: 0,
         computerWins: 0,
         ties: 0,
@@ -29,7 +29,7 @@ export const defaultGameStats: GameStats = {
         averageGameLength: 0
       },
       hard: {
-        totalGames: 0,
+        totalSoloGames: 0,
         humanWins: 0,
         computerWins: 0,
         ties: 0,
@@ -37,7 +37,7 @@ export const defaultGameStats: GameStats = {
         averageGameLength: 0
       },
       summary: {
-        totalGames: 0,
+        totalSoloGames: 0,
         humanWins: 0,
         computerWins: 0,
         ties: 0,
@@ -76,7 +76,7 @@ export const buildStats = (totalStats: TotalStats) => {
 
   // todo: expose also stats per difficulty level, not just summary
   const {
-    totalGames: totalSoloGames,
+    totalSoloGames,
     humanWins,
     computerWins,
     ties: soloTies,

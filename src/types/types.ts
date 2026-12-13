@@ -62,7 +62,7 @@ export interface SoloGameStats {
 }
 
 export interface DifficultyStats {
-  totalGames: number;
+  totalSoloGames: number;
   humanWins: number;
   computerWins: number;
   ties: number;
