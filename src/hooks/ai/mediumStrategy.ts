@@ -5,7 +5,7 @@ import { easyStrategy } from "./easyStrategy.js";
 
 export const mediumStrategy = (board: GameBoard) => {
   const availableIndices = getAvailableIndices(board);
-  console.log("<mediumStrategy> available indices: ", availableIndices);
+  // console.log("<mediumStrategy> available indices: ", availableIndices);
 
   // try to win if computer already has two marks in a row
   for (const index of availableIndices) {
@@ -14,7 +14,7 @@ export const mediumStrategy = (board: GameBoard) => {
     simulatedBoard[index] = PlayerMark.O;
     const result = calculateWinningResult(simulatedBoard);
     if (result?.cell === PlayerMark.O) {
-      console.log("<mediumStrategy> Try to win -> chosen move: ", result);
+      // console.log("<mediumStrategy> Try to win -> chosen move: ", result);
       return index;
     }
   }
@@ -26,11 +26,11 @@ export const mediumStrategy = (board: GameBoard) => {
     simulatedBoard[index] = PlayerMark.X;
     const result = calculateWinningResult(simulatedBoard);
     if (result?.cell === PlayerMark.X) {
-      console.log("<mediumStrategy> Try to block -> chosen move: ", result);
+      // console.log("<mediumStrategy> Try to block -> chosen move: ", result);
       return index;
     }
   }
-  console.log("<mediumStrategy> random move selected.");
+  // console.log("<mediumStrategy> random move selected.");
   // otherwise select random move
   return easyStrategy(board);
 };

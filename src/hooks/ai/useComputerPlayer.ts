@@ -9,13 +9,13 @@ export const useComputerPlayer= () => {
     switch (difficulty) {
     case Difficulty.easy:
       // Computer selects random free cell
-      console.log("<useComputerPlayer> -> Difficulty level: easy move selected");
+      // console.log("<useComputerPlayer> -> Difficulty level: easy move selected");
       return easyStrategy(board);
     case Difficulty.medium:
-      console.log("<useComputerPlayer> -> Difficulty level: medium move selected");
+      // console.log("<useComputerPlayer> -> Difficulty level: medium move selected");
       return mediumStrategy(board);
     case Difficulty.hard:
-      console.log("<useComputerPlayer> -> Difficulty level: hard move selected");
+      // console.log("<useComputerPlayer> -> Difficulty level: hard move selected");
       return hardStrategy(board);
     default:
       return easyStrategy(board);

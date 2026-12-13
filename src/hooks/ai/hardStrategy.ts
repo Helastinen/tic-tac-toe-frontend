@@ -22,7 +22,7 @@ export const hardStrategy = (board: GameBoard) => {
     const bestMove = bestMoveSelector(board, availableIndices);
     return bestMove;
   } else {
-    console.log("medium move selected");
+    // console.log("medium move selected");
     return mediumStrategy(board);
   }
 };
